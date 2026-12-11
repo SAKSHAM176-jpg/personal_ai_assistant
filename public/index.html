@@ -112,6 +112,10 @@
         body: JSON.stringify({ messages: history })
       });
       if (!res.ok) {
+
+        if (!res.body) {
+            throw new Error("No response received from server.");
+        }
         const err = await res.json().catch(() => ({}));
         throw new Error(err.error || "Request failed");
       }
