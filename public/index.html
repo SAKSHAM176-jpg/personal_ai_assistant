@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Saksham AI</title>
+<style>
+  :root {
+    --bg: #f6f7fb; --card: #ffffff; --text: #1b1f2a; --muted: #6b7280;
+    --accent: #4f46e5; --accent-text: #ffffff; --bot: #eef0f6; --border: #e3e6ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1117; --card: #181b24; --text: #e7e9ef; --muted: #9aa1b2;
+      --accent: #6366f1; --bot: #232736; --border: #2a2f3e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100dvh; display: flex; justify-content: center;
+  }
+  .app {
+    width: 100%; max-width: 720px; display: flex; flex-direction: column;
+    height: 100dvh; padding: 16px;
+  }
+  header { padding: 8px 4px 16px; }
+  header h1 { margin: 0; font-size: 1.25rem; }
+  header p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+  #chat {
+    flex: 1; overflow-y: auto; background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .msg {
+    max-width: 85%; padding: 10px 14px; border-radius: 14px; line-height: 1.5;
+    white-space: pre-wrap; word-wrap: break-word;
+  }
+  .user { align-self: flex-end; background: var(--accent); color: var(--accent-text); border-bottom-right-radius: 4px; }
+  .bot { align-self: flex-start; background: var(--bot); border-bottom-left-radius: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .chip {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: .85rem;
+  }
+  .chip:hover { border-color: var(--accent); }
+  form { display: flex; gap: 8px; margin-top: 12px; }
+  input {
+    flex: 1; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 1rem;
+  }
+  input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  button.send {
+    padding: 0 20px; border: 0; border-radius: 12px; background: var(--accent);
+    color: var(--accent-text); font-size: 1rem; cursor: pointer;
+  }
+  button.send:disabled { opacity: .5; cursor: not-allowed; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Ask Saksham AI</h1>
+    <p>Chat with an assistant that answers from Saksham's resume.</p>
+  </header>
+
+  <div id="chat">
+    <div class="msg bot">Hi! I'm Saksham's AI assistant. Ask me about his education, projects, skills or experience.</div>
+    <div class="chips" id="chips">
+      <button class="chip" type="button">What projects have you built?</button>
+      <button class="chip" type="button">What are your skills?</button>
+      <button class="chip" type="button">Tell me about your internship</button>
+      <button class="chip" type="button">What is your Codeforces rating?</button>
+    </div>
+  </div>
+
+  <form id="form">
+    <input id="input" type="text" maxlength="500" placeholder="Ask something..." autocomplete="off" required>
+    <button class="send" id="send" type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+  const chat = document.getElementById("chat");
+  const form = document.getElementById("form");
+  const input = document.getElementById("input");
+  const sendBtn = document.getElementById("send");
+  const chips = document.getElementById("chips");
+  const history = [];
+
+  function addMsg(text, who) {
+    const el = document.createElement("div");
+    el.className = "msg " + who;
+    el.textContent = text;
+    chat.appendChild(el);
+    chat.scrollTop = chat.scrollHeight;
+    return el;
+  }
+
+  async function ask(text) {
+    chips.remove();
+    addMsg(text, "user");
+    history.push({ role: "user", content: text });
+    const botEl = addMsg("…", "bot");
+    sendBtn.disabled = true;
+    let answer = "";
+
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: history })
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || "Request failed");
+      }
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      botEl.textContent = "";
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        answer += decoder.decode(value, { stream: true });
+        botEl.textContent = answer;
+        chat.scrollTop = chat.scrollHeight;
+      }
+      history.push({ role: "assistant", content: answer });
+    } catch (e) {
+      botEl.textContent = "Sorry, something went wrong: " + e.message;
+      history.pop(); // drop the unanswered user message
+    } finally {
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text || sendBtn.disabled) return;
+    input.value = "";
+    ask(text);
+  });
+
+  chips.addEventListener("click", (e) => {
+    if (e.target.classList.contains("chip")) ask(e.target.textContent);
+  });
+</script>
+</body>
+</html>
