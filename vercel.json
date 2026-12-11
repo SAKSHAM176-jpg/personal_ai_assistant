@@ -1,0 +1,10 @@
+{
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "resume.txt"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/chat", "destination": "/api/index" }
+  ]
+}

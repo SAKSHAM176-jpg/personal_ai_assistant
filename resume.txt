@@ -1,0 +1,55 @@
+Saksham Kumar
+Bachelor of Technology in Electrical Engineering
+Indian Institute Of Technology, Ropar
+Phone: +91-7701985688
+Email: 2024eeb1242@iitrpr.ac.in
+
+EDUCATION
+- Bachelor of Technology, Indian Institute of Technology, Ropar: CGPA 6.91 (till 4th sem), 2024-2028
+- Senior Secondary, Central Board of Secondary Education: 81%, 2023
+- Secondary, Central Board of Secondary Education: 84%, 2021
+
+EXPERIENCE
+Product Intern, TRADO - Windigotrade Pvt. Ltd. (Remote), Nov 2025 - Jan 2026
+- Developed interactive Trading Journal and Algorithmic Trading dashboards using HTML, CSS, and JavaScript.
+- Performed market research and competitor analysis to identify industry best practices and recommend feature improvements.
+- Designed responsive user interfaces and collaborated with product and engineering teams to implement features, optimize performance, and enhance user experience.
+
+PROJECTS
+CF Metrics (API / HTML / CSS / JavaScript / Website), May 2026 - Jun 2026
+- A web application that allows users to track various metrics related to Codeforces. It monitors tags of solved questions, ratings of problems, rank statistics, and unsolved questions.
+- Virtual rating change feature enables users to see potential rating changes and expected rank based on virtual contest performance. Users can input virtual performance data such as round ID, points, penalty, and old rating to simulate contest outcomes.
+
+Classify Different Dog Breeds using Transfer Learning and TensorFlow (Machine Learning, Data Science), Aug 2025 - Dec 2025
+- Built a multi-class image classification model using TensorFlow 2.0, TensorFlow Hub, and Transfer Learning to classify over 120 dog breeds from 10,000+ images.
+- Implemented an end-to-end deep learning pipeline including data preprocessing, model training, validation, and performance evaluation using tf.keras and TensorBoard.
+- Optimized model performance through transfer learning, Early Stopping, and experimentation with training datasets, enabling efficient image classification with reduced training time.
+
+Sudoku-Solver (Data Structures and Algorithms), Jan 2026 - Feb 2026
+- Designed and implemented a recursive backtracking algorithm to solve Sudoku puzzles efficiently, applying core DSA concepts.
+- Developed input validation using hash sets and grid traversal to enforce Sudoku rules, and built an interactive 9x9 board with real-time feedback showcasing algorithmic problem-solving in the UI.
+
+Minor project (Data Structures and Algorithms, Python for Data Analysis)
+- Heart Disease Prediction using Machine Learning
+- Trie-based Phone Directory with optimized search, insert, and autocomplete functionality
+
+TECHNICAL SKILLS
+- Programming Languages: C/C++, Python, SQL, HTML, CSS
+- Frameworks and Libraries: TensorFlow, Keras, NumPy, Pandas, Matplotlib, Scikit-Learn
+- Developer Tools and Utilities: VS Code, GitHub, LaTeX, Google Colab, Jupyter notebook, Arduino IDE, TinkerCAD
+
+COMPETITIVE PROGRAMMING
+- Codeforces: Pupil (Max Rating 1230+), 60+ problems solved
+- Leetcode and GFG: 300+ problems solved
+
+KEY COURSES TAKEN
+- CSE & Maths: Data Structure & Algorithms (Udemy), AI & Data Science (Udemy), Introduction to Computing & Data Structures, Linear Algebra, Differential Equation, Probability
+- Others: Data Analytics (Deloitte), Dynamic Programming Camp (Algo University), Signals and Systems, Basic Electronics, Digital Systems
+
+POSITIONS OF RESPONSIBILITY (IIT Ropar)
+- Mentor, Finance and Economics Club
+- Finance Coordinator, Finance and Economics Club
+- Head of Sponsorship, Finance and Economics Summit
+- Pronite Co-head, Zeitgeist Annual Cultural Fest
+- Pronite Co-head, Aarohan Annual Sports Fest
+(Date ranges given on the resume for these roles: June 2026 - Present; June 2025 - June 2026; Apr 2025 - Apr 2026; Feb 2026 - Apr 2026; Apr 2026 - May 2026. The original text does not clearly say which date belongs to which role.)
